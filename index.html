@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartNet – Cyber Security Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">SmartNet</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-target="home">
+          <span class="nav-icon">🏠</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-link" data-target="start-scan">
+          <span class="nav-icon">🛰</span>
+          <span>Start Scanning</span>
+        </button>
+        <button class="nav-link" data-target="results">
+          <span class="nav-icon">📊</span>
+          <span>Scan Results</span>
+        </button>
+        <button class="nav-link" data-target="report">
+          <span class="nav-icon">📄</span>
+          <span>Report Preview</span>
+        </button>
+        <button class="nav-link" data-target="terms">
+          <span class="nav-icon">⚖️</span>
+          <span>Terms &amp; Policy</span>
+        </button>
+        <button class="nav-link" data-target="assistant">
+  <span class="nav-icon">🤖</span>
+  <span>AI Assistant</span>
+</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <p class="upgrade-title">Go Pro</p>
+          <p class="upgrade-sub">
+            Stay protected with real-time threat monitoring.
+          </p>
+         <button class="btn btn-gradient" data-target="pro-account">Upgrade Now</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOP BAR -->
+          
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="topbar-title">Cyber Security Dashboard</h1>
+          <p class="topbar-sub">
+            Protecting digital assets &amp; ensuring data integrity.
+          </p>
+        </div>
+        <div class="topbar-right">
+          <!-- SEARCH -->
+          <input
+            id="top-search"
+            type="search"
+            class="search"
+            placeholder="Type to search..."
+          />
+
+          <!-- NOTIFICATIONS BUTTON -->
+          <button class="icon-btn" id="btn-notifications" title="Notifications">
+            🔔
+          </button>
+
+          <!-- SETTINGS BUTTON -->
+          <button class="icon-btn" id="btn-settings" title="Settings">
+            ⚙️
+          </button>
+
+          <!-- USER / ADMIN BUTTON -->
+          <button class="user-pill" id="btn-user" type="button">
+            <div class="user-avatar" id="user-avatar-initial">Alex</div>
+            <div class="user-info">
+              <span class="user-name" id="user-name">Alexandra</span>
+              <span class="user-role" id="user-role">Security Admin</span>
+            </div>
+          </button>
+        </div>
+      </header>
+            <!-- NOTIFICATION DROPDOWN -->
+      <div id="notifications-panel" class="top-dropdown">
+        <div class="top-dropdown-header">
+          <h3>Notifications</h3>
+          <button class="top-dropdown-close" data-close-dropdown>✕</button>
+        </div>
+        <ul class="notif-list">
+          <li>
+            <span class="notif-title">New scan completed</span>
+            <span class="notif-meta">5 minutes ago · 138,910 files scanned</span>
+          </li>
+          <li>
+            <span class="notif-title">3 critical vulnerabilities found</span>
+            <span class="notif-meta">Today · See Scan Results page</span>
+          </li>
+          <li>
+            <span class="notif-title">Weekly report generated</span>
+            <span class="notif-meta">Yesterday · Download as PDF</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- SETTINGS DROPDOWN -->
+      <div id="settings-panel" class="top-dropdown">
+        <div class="top-dropdown-header">
+          <h3>Quick Settings</h3>
+          <button class="top-dropdown-close" data-close-dropdown>✕</button>
+        </div>
+        <div class="settings-mini">
+          <label class="settings-mini-row">
+            <span>Dark theme</span>
+            <label class="switch">
+              <input type="checkbox" checked disabled />
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <label class="settings-mini-row">
+            <span>Email alerts</span>
+            <label class="switch">
+              <input id="setting-email-alerts" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <label class="settings-mini-row">
+            <span>Desktop notifications</span>
+            <label class="switch">
+              <input id="setting-desktop-notif" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <p class="settings-mini-note">
+            Changes here only affect this demo UI (no backend yet).
+          </p>
+        </div>
+      </div>
+
+      <!-- ============ PAGES ============ -->
+
+      <!-- HOME / DASHBOARD -->
+      <section class="page page-active" id="home">
+        <div class="cards-row">
+          <div class="stat-card">
+            <h3>Risk Possibility (%)</h3>
+            <p class="stat-value">38.5%</p>
+            <p class="stat-sub positive">+12% vs last scan</p>
+          </div>
+          <div class="stat-card">
+            <h3>Risk Threshold</h3>
+            <p class="stat-value">392</p>
+            <p class="stat-sub">Average threshold 12.3</p>
+          </div>
+          <div class="stat-card">
+            <h3>Risk Assessment Status</h3>
+            <p class="stat-value">86.5%</p>
+            <p class="stat-sub positive">Healthy</p>
+          </div>
+          <div class="stat-card">
+            <h3>Risk Response Status</h3>
+            <p class="stat-value">57.2%</p>
+            <p class="stat-sub warning">Action required</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Files in time</h2>
+              <select>
+                <option>Investigate</option>
+                <option>Compare</option>
+              </select>
+            </div>
+            <!-- REAL LINE CHART -->
+            <div class="chart-container">
+              <canvas id="filesChart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Environment settings</h2>
+            </div>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <h4>Email notifications</h4>
+                  <p>Activate email notifications for risky events.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Devices with issues</h4>
+                  <p>Fix issues to maintain full visibility.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Investigations</h4>
+                  <p>Discover and analyze specific types of events.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Weekly reporting</h4>
+                  <p>Send a weekly summary to your email.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Learn to use SmartNet</h2>
+            </div>
+            <div class="accordion">
+              <button class="accordion-item">
+                What are recent improvements?
+              </button>
+              <button class="accordion-item">
+                Sustaining company dynamism?
+              </button>
+              <button class="accordion-item">
+                Optimize SmartNet deployment?
+              </button>
+              <button class="accordion-item">
+                Maintaining system hygiene?
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Get one-time report</h2>
+              <span>1 Mar 2023 – 31 Mar 2023</span>
+            </div>
+            <!-- REAL AREA / BAR CHART -->
+            <div class="chart-container">
+              <canvas id="monthlyRiskChart"></canvas>
+            </div>
+            <button class="btn btn-gradient full-width" data-target="report">
+              View Report Preview
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- START SCANNING -->
+      <section class="page" id="start-scan">
+        <div class="page-header-inline">
+          <h2>Start Scanning</h2>
+          <p>Choose a scan type &amp; configure scan options.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Scan Profiles</h2>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Action</th>
+                <th>Last Scan</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Manual Scan</td>
+                <td><button class="link-btn">Configure</button></td>
+                <td>Never</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td>Full Scan</td>
+                <td><button class="link-btn">Configure</button></td>
+                <td>Never</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td>Quick Scan</td>
+                <td><button class="link-btn">Configure</button></td>
+                <td>Never</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="scan-actions">
+            <button id="btn-start-scan" class="btn btn-gradient">
+              ▶ Start Scan
+            </button>
+            <span id="scan-status" class="scan-status">Idle</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2># Risks ≥ Threshold: Top 5 Vulnerabilities</h2>
+          </div>
+          <!-- REAL BAR CHART -->
+          <div class="chart-container">
+            <canvas id="vulnChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS DASHBOARD -->
+      <section class="page" id="results">
+        <div class="page-header-inline">
+          <h2>Scan Results</h2>
+          <p>Summary of latest system scan.</p>
+        </div>
+
+        <div class="cards-row">
+          <div class="stat-card">
+            <h3>Risk Possibility</h3>
+            <p class="stat-value">458</p>
+            <p class="stat-sub">Open issues</p>
+          </div>
+          <div class="stat-card">
+            <h3>Risk Threshold</h3>
+            <p class="stat-value">134</p>
+            <p class="stat-sub">Above limit</p>
+          </div>
+          <div class="stat-card">
+            <h3>Risk Response Status</h3>
+            <p class="stat-value">57.2%</p>
+            <p class="stat-sub">Mitigated</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Threat Types</h2>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Vulnerability</th>
+                  <th>Risks</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Password Protection</td>
+                  <td>30</td>
+                  <td><span class="tag tag-high">High</span></td>
+                  <td><span class="tag tag-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                  <td>User Access</td>
+                  <td>45</td>
+                  <td><span class="tag tag-critical">Critical</span></td>
+                  <td><span class="tag tag-open">Open</span></td>
+                </tr>
+                <tr>
+                  <td>SQL Injection</td>
+                  <td>22</td>
+                  <td><span class="tag tag-high">High</span></td>
+                  <td><span class="tag tag-closed">Closed</span></td>
+                </tr>
+                <tr>
+                  <td>Malware Risk</td>
+                  <td>67</td>
+                  <td><span class="tag tag-critical">Critical</span></td>
+                  <td><span class="tag tag-open">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>System Scan Details</h2>
+            </div>
+            <ul class="details-list">
+              <li><span>Last Scan:</span> <strong>Apr 23, 2025</strong></li>
+              <li><span>Duration:</span> <strong>22 minutes</strong></li>
+              <li><span>Files scanned:</span> <strong>138,910</strong></li>
+              <li><span>Scan status:</span> <strong>Completed</strong></li>
+            </ul>
+            <p class="note">
+              Note: Risk values are calculated based on vulnerability criticality,
+              exploitability, and asset sensitivity.
+            </p>
+            <button class="btn" data-target="report">View Report Preview</button>
+
+            <!-- SMALL DOUGHNUT CHART FOR STATUS -->
+            <div class="chart-container small">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORT PREVIEW + DOWNLOAD PDF -->
+      <section class="page" id="report">
+        <div class="page-header-inline">
+          <h2>Report Preview</h2>
+          <p>Overview of scan results ready to be exported to PDF.</p>
+          <div class="page-header-actions">
+            <button id="btn-download-pdf" class="btn btn-gradient">
+              ⬇ Download as PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- The part that will be printed into PDF -->
+        <div id="report-content">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Overview</h2>
+            </div>
+            <div class="cards-row">
+              <div class="stat-card light">
+                <h3>Risk Possibility (%)</h3>
+                <p class="stat-value">38.5%</p>
+              </div>
+              <div class="stat-card light">
+                <h3>Risk Threshold</h3>
+                <p class="stat-value">392</p>
+              </div>
+              <div class="stat-card light">
+                <h3>Risk Assessment Status</h3>
+                <p class="stat-value">86.5%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Risk Heat Map</h2>
+            </div>
+            <div class="heatmap">
+              <div class="heatmap-row heatmap-header">
+                <span></span>
+                <span>Seldom</span>
+                <span>Unlikely</span>
+                <span>Moderate</span>
+                <span>Likely</span>
+                <span>Certain</span>
+              </div>
+              <div class="heatmap-row">
+                <span class="row-label">Extreme</span>
+                <span class="cell level5">40</span>
+                <span class="cell level5">50</span>
+                <span class="cell level5">40</span>
+                <span class="cell level4">37</span>
+                <span class="cell level4">46</span>
+              </div>
+              <div class="heatmap-row">
+                <span class="row-label">Major</span>
+                <span class="cell level4">56</span>
+                <span class="cell level4">108</span>
+                <span class="cell level3">150</span>
+                <span class="cell level3">160</span>
+                <span class="cell level3">164</span>
+              </div>
+              <div class="heatmap-row">
+                <span class="row-label">Moderate</span>
+                <span class="cell level3">140</span>
+                <span class="cell level3">267</span>
+                <span class="cell level2">101</span>
+                <span class="cell level2">98</span>
+                <span class="cell level2">80</span>
+              </div>
+              <div class="heatmap-row">
+                <span class="row-label">Minor</span>
+                <span class="cell level2">200</span>
+                <span class="cell level2">404</span>
+                <span class="cell level1">105</span>
+                <span class="cell level1">102</span>
+                <span class="cell level1">20</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Top Clients under scrutiny</h2>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Risks</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Client 1</td>
+                  <td>36</td>
+                  <td>85%</td>
+                  <td><span class="tag tag-high">High</span></td>
+                </tr>
+                <tr>
+                  <td>Client 2</td>
+                  <td>22</td>
+                  <td>49%</td>
+                  <td><span class="tag tag-medium">Medium</span></td>
+                </tr>
+                <tr>
+                  <td>Client 3</td>
+                  <td>14</td>
+                  <td>40%</td>
+                  <td><span class="tag tag-low">Low</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TERMS / PRIVACY PAGE -->
+      <section class="page" id="terms">
+        <div class="terms-layout">
+          <h2>Terms of Service &amp; Privacy Policy</h2>
+          <p>
+            Please review these documents carefully. By using SmartNet you agree
+            to the conditions below.
+          </p>
+        </div>
+
+        <div class="terms-layout">
+          <article class="terms-block" id="terms-of-service">
+            <h3>Terms of Service</h3>
+            <p>
+              SmartNet is provided “as is” for monitoring and improving the
+              security posture of your environments. You agree not to misuse the
+              platform, attempt unauthorized access, or perform scans on systems
+              you do not own or have permission to test.
+            </p>
+            <p>
+              We reserve the right to suspend or terminate access if suspicious
+              behaviour is detected or these terms are violated.
+            </p>
+          </article>
+
+          <article class="terms-block" id="terms-of-use">
+            <h3>Terms of Use</h3>
+            <p>
+              You are responsible for configuring scans, interpreting results,
+              and applying remediation actions inside your organization.
+              SmartNet provides guidance and insights but does not replace your
+              internal security policies or processes.
+            </p>
+            <p>
+              All activities must comply with applicable laws and industry
+              regulations in your jurisdiction.
+            </p>
+          </article>
+
+          <article class="terms-block" id="privacy-policy">
+            <h3>Privacy Policy</h3>
+            <p>
+              SmartNet processes system metadata, vulnerability details, and
+              configuration settings to detect security issues. We do not sell
+              your data to third parties.
+            </p>
+            <p>
+              Access to customer data is restricted to authorized personnel for
+              support and maintenance purposes only.
+            </p>
+          </article>
+
+          <article class="terms-block">
+            <h3>Contact Information</h3>
+            <p>Email: security@smartnet.example</p>
+            <p>Address: 1234 Cyber Street, Secure City, Earth</p>
+          </article>
+        </div>
+      </section>
+            <!-- AI ASSISTANT PAGE -->
+      <section class="page" id="assistant">
+        <div class="page-header">
+          <h2>AI Security Assistant</h2>
+          <p>
+            Ask questions about your scans, vulnerabilities, or settings.  
+            This demo bot runs entirely in your browser.
+          </p>
+        </div>
+
+        <div class="panel chat-panel">
+          <div id="chat-window" class="chat-window">
+            <div class="chat-message bot">
+              <div class="chat-avatar">🤖</div>
+              <div class="chat-bubble">
+                <p>Hi, I’m your SmartNet assistant. How can I help you today?</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Type your question about security..."
+              autocomplete="off"
+            />
+            <button class="btn btn-gradient" type="submit">Send</button>
+          </form>
+
+          <p class="chat-hint">
+            Demo only – to connect this to a real backend (OpenAI, etc.), send
+            <code>text</code> from here to your API and show its reply in the
+            chat.
+          </p>
+        </div>
+      </section>
+      <section class="page" id="pro-account">
+  <div class="page-header">
+    <h2>Create Your Pro Account</h2>
+    <p>Unlock real-time threat monitoring and advanced analytics.</p>
+  </div>
+
+  <div class="panel pro-panel">
+    <form class="pro-form" id="pro-form">
+      <label>
+        <span>Full Name</span>
+        <input type="text" required />
+      </label>
+
+      <label>
+        <span>Email Address</span>
+        <input type="email" required />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" required />
+      </label>
+
+      <button type="submit" class="btn btn-gradient full-width">
+        Create Pro Account
+      </button>
+    </form>
+  </div>
+</section>
+
+      <!-- FOOTER -->
+     <footer class="footer">
+  <span>© 2025 SmartNet Security. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#terms-of-service" class="footer-jump">Terms of Service</a>
+    <a href="#terms-of-use" class="footer-jump">Terms of Use</a>
+    <a href="#privacy-policy" class="footer-jump">Privacy Policy</a>
+  </div>
+</footer>
+    </main>
+  </div>
+
+  <!-- LIBRARIES FOR REAL CHARTS & PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
